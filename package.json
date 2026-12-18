@@ -1,0 +1,34 @@
+{
+  "name": "scentdesk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ScentDesk – subscription & service ERP for air-freshener businesses",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "dev:demo": "cross-env NEXT_PUBLIC_DATA_MODE=demo next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "check": "npm run lint && npm test && npm run build",
+    "test:e2e": "node e2e/smoke.cjs"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "next": "^16.5.1",
+    "qrcode-generator": "^1.4.4",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
+    "playwright": "^1.63.0",
+    "vitest": "^5.1.2"
+  }
+}
