@@ -3,7 +3,7 @@
 // app context (db, act, go, open, toast, confirm) that every screen reads through useApp().
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
-import { Ctx, useApp, Icon, Btn, Badge, Modal, Drawer, Menu, Avatar, Empty } from '@/components/ui';
+import { Ctx, useApp, Icon, BrandMark, Btn, Badge, Modal, Drawer, Menu, Avatar, Empty } from '@/components/ui';
 import { TODAY, clone, inr, fmtDate } from '@/lib/domain/util';
 import { find, isOverdue, OPEN_JOB } from '@/lib/domain/engine';
 import { buildSeed } from '@/lib/domain/seed';
@@ -12,7 +12,7 @@ import { NAV, hrefFor, screenBySlug, screenByKey, paramsFrom } from '@/lib/route
 import { InstallPrompt } from './InstallPrompt';
 import { PAGES, OVERLAYS, MODALS } from './registry';
 
-const DEMO_KEY = 'scentdesk-demo-v1';
+const DEMO_KEY = 'aera-demo-v1';
 const loadDemo = () => { try { const s = localStorage.getItem(DEMO_KEY); if (s) return JSON.parse(s); } catch { /* storage blocked */ } return buildSeed(); };
 
 class ScreenGuard extends React.Component {
@@ -82,7 +82,7 @@ function Shell({ db, setDb, sync, cloud, children }) {
     <div className="app">
       {mob && <div className="scrim" onClick={() => setMob(false)} />}
       <aside className={'side' + (col ? ' col' : '') + (mob ? ' open' : '')} aria-label="Main navigation">
-        <div className="brand"><span className="logo">{db.settings.company.logo}</span><div><b>ScentDesk</b><small>{db.settings.company.name}</small></div></div>
+        <div className="brand">{!db.settings.company.logo || db.settings.company.logo === 'AB' || db.settings.company.logo === 'SD' ? <BrandMark size={32} /> : <span className="logo">{db.settings.company.logo}</span>}<div><b>Aera Bengaluru</b><small>{db.settings.company.name}</small></div></div>
         <nav className="nav">
           {NAV.map(([g, items]) => <div className="ng" key={g}><span>{g}</span>
             {items.map(([k, l, ic]) => <a key={k} href={hrefFor(k)} className={'ni' + (current === k ? ' on' : '')} aria-current={current === k ? 'page' : undefined} title={col ? l : undefined}
@@ -96,7 +96,7 @@ function Shell({ db, setDb, sync, cloud, children }) {
         {cloud && syncState === 'error' && <div className="banner a-red-b" role="alert"><Icon n="alert" s={14} /><b>Not saved yet</b><span>Can&apos;t reach the server. Your last changes are kept on this screen and will be retried every few seconds. Don&apos;t close this tab.</span></div>}
         <header className="top">
           <Btn v="ghost" icon="menu" className="mobonly" aria-label="Open menu" onClick={() => setMob(true)} />
-          <b className="top-title">{screenByKey(current)?.title || 'ScentDesk'}</b>
+          <b className="top-title">{screenByKey(current)?.title || 'Aera Bengaluru'}</b>
           <GlobalSearch open={srch} onClose={() => setSrch(false)} />
           <span className="sp" />
           <Btn v="ghost" icon="search" className="mobonly" aria-label="Search" onClick={() => setSrch(true)} />

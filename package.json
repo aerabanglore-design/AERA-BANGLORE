@@ -1,8 +1,8 @@
 {
-  "name": "scentdesk",
+  "name": "aera-bengaluru",
   "version": "1.0.0",
   "private": true,
-  "description": "ScentDesk – subscription & service ERP for air-freshener businesses",
+  "description": "Aera Bengaluru (Aera Consumer Products) – subscription, renewal, billing & service ERP",
   "engines": {
     "node": ">=20.9"
   },

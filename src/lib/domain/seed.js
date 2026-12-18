@@ -20,7 +20,7 @@ const employees = [
   ['E010', 'Rahul Das', 'Field Technician', 'Kozhikode & Malabar', '2024-02-01', 15000],
 ].map(([id, name, role, area, joined, salary], i) => ({
   id, name, role, area, joined, salary, status: 'Active', phone: `+91 98470 ${String(21140 + i * 137).padStart(5, '0')}`,
-  email: name.toLowerCase().split(' ')[0] + '@scentdesk-demo.in',
+  email: name.toLowerCase().split(' ')[0] + '@aerabengaluru-demo.in',
 }));
 
 const products = [
@@ -241,7 +241,7 @@ export function buildSeed() {
     subscriptions: JSON.parse(JSON.stringify(subscriptions)), devices: JSON.parse(JSON.stringify(devices)),
     invoices: [], payments: [], billed: {}, billingRuns: [], jobs: [], movements: [], expenses: [], enquiries: [], followups: [], quotations: [], tasks: [], attendance: [], notifications: [], outbox: [], audit: [], pos: [],
     settings: {
-      company: { name: 'Demo Fragrance Services', legal: 'Demo Fragrance Services Pvt Ltd', address: '2nd Floor, 100 Feet Road, Indiranagar, Bengaluru 560038', phone: '+91 80 4000 1234', email: 'accounts@scentdesk-demo.in', gstin: '29AAXCD1234Q1Z0', stateCode: '29', upiId: 'demofragrance@hdfcbank', bankLine: 'HDFC Bank · A/c XXXX 4821 · IFSC HDFC0001234', footer: 'Thank you for choosing us. This is a computer-generated invoice.', logo: 'SD' },
+      company: { name: 'Aera Bengaluru', legal: 'Aera Consumer Products', address: '2nd Floor, 100 Feet Road, Indiranagar, Bengaluru 560038', phone: '+91 80 4000 1234', email: 'accounts@aerabengaluru-demo.in', gstin: '29AAXCD1234Q1Z0', stateCode: '29', upiId: 'aerabengaluru@hdfcbank', bankLine: 'HDFC Bank · A/c XXXX 4821 · IFSC HDFC0001234', footer: 'Thank you for choosing Aera Consumer Products. This is a computer-generated invoice.', logo: 'AB' },
       hsn: { refill: '3307', machine: '8424', service: '9987' },
       billing: { prefix: 'INV', nextNumber: 101, currency: 'INR', terms: 15, taxDefault: 'GST 18%', autoBilling: true, runDay: 1, requireApproval: true, consolidationDefault: 'Separate', reminders: [{ key: '-7', label: '7 days before due', on: true }, { key: '-3', label: '3 days before due', on: true }, { key: '0', label: 'On due date', on: true }, { key: '3', label: '3 days overdue', on: true }, { key: '7', label: '7 days overdue', on: true }] },
       subscription: { billFreq: 'Monthly', replaceEvery: 30, setupFee: 1500, status: 'Draft' },
@@ -484,7 +484,7 @@ export function buildFresh(today) {
     employees: [{ ...owner, name: 'Owner', phone: '', email: '', salary: 0 }],
     plans: s.plans, roles: s.roles,
     products: s.products.map((p) => ({ ...p, stock: 0 })),
-    settings: { ...s.settings, company: { name: 'Your company', legal: 'Your company (legal name)', address: '', phone: '', email: '', gstin: '', stateCode: '29', upiId: '', bankLine: '', footer: 'Thank you for your business. This is a computer-generated invoice.', logo: 'SD' }, billing: { ...s.settings.billing, nextNumber: 1 } },
+    settings: { ...s.settings, company: { name: 'Aera Bengaluru', legal: 'Aera Consumer Products', address: 'Bengaluru, Karnataka', phone: '', email: '', gstin: '', stateCode: '29', upiId: '', bankLine: '', footer: 'Thank you for choosing Aera Consumer Products. This is a computer-generated invoice.', logo: 'AB' }, billing: { ...s.settings.billing, nextNumber: 1 } },
   });
   return db;
 }

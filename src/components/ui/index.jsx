@@ -78,6 +78,14 @@ const P = {
 export function Icon({ n, s = 16, className, style }) {
   return <svg className={cx('ic', className)} style={style} width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={P[n] || P.dot} /></svg>;
 }
+export function BrandMark({ size = 30, className, style }) {
+  return <span className={cx('logo-mark', className)} style={{ width: size, height: size, ...style }} aria-hidden="true">
+    <svg viewBox="0 0 100 100" width={Math.max(16, size - 6)} height={Math.max(16, size - 6)}>
+      <path fill="#739eb0" d="M58 14C81 14 89 40 78 76H62C71 46 67 26 52 22Z" />
+      <path fill="#2e8382" d="M22 84L49 20C71 20 79 44 66 84H52C60 60 57 46 49 46C43 46 39 58 34 84Z" />
+    </svg>
+  </span>;
+}
 
 // ---------------- Status badges ----------------
 const TONE = {

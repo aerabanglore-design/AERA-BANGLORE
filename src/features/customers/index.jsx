@@ -1,6 +1,6 @@
 'use client';
 import React, { useState } from 'react';
-import { useApp, Btn, Badge, Card, Kpi, PageHead, DataTable, Modal, PdfModal, Drawer, Field, Input, Num, DateIn, Select, Textarea, Tabs, Seg, KV, Empty, D, Icon, Menu, Toggle, FormModal, Avatar, validate , Next } from '@/components/ui/index';
+import { useApp, Btn, Badge, Card, Kpi, PageHead, DataTable, Modal, PdfModal, Drawer, Field, Input, Num, DateIn, Select, Textarea, Tabs, Seg, KV, Empty, D, Icon, BrandMark, Menu, Toggle, FormModal, Avatar, validate , Next } from '@/components/ui/index';
 import { TODAY, inr, fmtDate, fmtShort, addDays, sum, uid, round2 } from '@/lib/domain/util';
 import { find, invStatus, invBalance, customerOutstanding, customerAdvance, audit, notify, queueMessage, OPEN_JOB, intervalLabel, STATES, custState, invPaid } from '@/lib/domain/engine';
 import { techForAddress, custName, empName, locName, prodName, planName, sales, techs, empOpts, custOpts, CUSTOMER_TYPES, SOURCES, STAGES } from '@/lib/domain/lookups';
@@ -205,7 +205,7 @@ export function QuotationForm({ params = {}, onClose }) {
 }
 export function QuotationDoc({ q }) {
   const { db } = useApp(); const t = quoteTotals(q); const co = db.settings.company; const c = find(db.customers, q.customerId);
-  return <div className="invdoc"><div className="inv-top"><div><div className="inv-logo">{co.logo}</div><b>{co.legal}</b><p>{co.address}</p></div><div className="inv-meta"><h2>Quotation</h2><KV items={[['Number', `${q.number} (v${q.version})`], ['Date', fmtDate(q.date)], ['Valid until', fmtDate(q.validTill)]]} /></div></div>
+  return <div className="invdoc"><div className="inv-top"><div>{!co.logo || co.logo === 'AB' || co.logo === 'SD' ? <BrandMark size={40} style={{ marginBottom: 6 }} /> : <div className="inv-logo">{co.logo}</div>}<b>{co.legal}</b><p>{co.address}</p></div><div className="inv-meta"><h2>Quotation</h2><KV items={[['Number', `${q.number} (v${q.version})`], ['Date', fmtDate(q.date)], ['Valid until', fmtDate(q.validTill)]]} /></div></div>
     <div className="inv-bill"><div><span className="muted sm">Prepared for</span><b>{c ? c.business || c.name : q.prospect}</b><p>{c ? locName(db, c.id, q.locationId) + ' · ' + c.address : ''}</p></div><div><span className="muted sm">Proposal</span><p>{planName(db, q.planId)} · {prodName(db, q.fragranceId)}<br />{q.devices} devices · {q.bottles} bottles per replacement</p></div></div>
     <table className="tbl inv-tbl"><tbody><tr><td>Monthly subscription</td><td className="num">{inr(q.monthly)}</td></tr>{q.discount > 0 && <tr><td>Recurring discount</td><td className="num">−{inr(q.discount)}</td></tr>}<tr><td>Setup fee {q.setupDiscount > 0 && <span className="muted sm">(list {inr(q.setup)}, discount {inr(q.setupDiscount)})</span>}</td><td className="num">{t.setup ? inr(t.setup) : 'Waived'}</td></tr>{q.install > 0 && <tr><td>Installation</td><td className="num">{inr(q.install)}</td></tr>}<tr><td>GST {q.taxRate}% on first invoice</td><td className="num">{inr(t.tax, 2)}</td></tr><tr className="inv-subt"><td>First invoice total</td><td className="num">{inr(t.firstTotal, 2)}</td></tr><tr className="inv-subt"><td>Monthly thereafter (incl. GST)</td><td className="num">{inr(t.monthlyWithTax, 2)}</td></tr></tbody></table>
     <p className="muted sm mt prewrap">{q.terms}</p></div>;

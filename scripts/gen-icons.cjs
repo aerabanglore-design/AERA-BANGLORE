@@ -15,7 +15,7 @@ const out = [
   for (const [file, size, pad, rounded] of out) {
     const p = await b.newPage({ viewport: { width: size, height: size } });
     const inner = Math.round(size * (1 - pad * 2));
-    const html = `<html><body style="margin:0;width:${size}px;height:${size}px;display:grid;place-items:center;background:${rounded ? 'transparent' : '#0f766e'}">
+    const html = `<html><body style="margin:0;width:${size}px;height:${size}px;display:grid;place-items:center;background:${rounded ? 'transparent' : '#ffffff'}">
       <div style="width:${inner}px;height:${inner}px">${rounded ? svg : svg.replace(/<rect[^>]*\/>/, '')}</div></body></html>`;
     await p.setContent(html.replace('<svg ', '<svg width="100%" height="100%" '));
     fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });

@@ -1,14 +1,14 @@
 'use client';
 import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Btn, Field, Input, Icon } from '@/components/ui';
+import { Btn, Field, Input, Icon, BrandMark } from '@/components/ui';
 import { TODAY } from '@/lib/domain/util';
 import { buildSeed, buildFresh } from '@/lib/domain/seed';
 import { auth, niceError } from '@/lib/sync/supabase-adapter';
 
 export function AuthShell({ title, sub, children, foot }) {
   return <div className="auth"><div className="auth-card">
-    <div className="auth-brand"><span className="logo">SD</span><div><b>ScentDesk</b><small>Subscription &amp; service ERP</small></div></div>
+    <div className="auth-brand"><BrandMark size={36} /><div><b>Aera Bengaluru</b><small>Aera Consumer Products · ERP</small></div></div>
     <h1>{title}</h1>{sub && <p className="muted">{sub}</p>}{children}{foot && <div className="auth-foot">{foot}</div>}
   </div></div>;
 }
@@ -78,7 +78,7 @@ export function FirstRun({ start }) {
   };
   return <AuthShell title="Set up your company file" sub="The database is empty. Choose how to start. This is done once.">
     <div className="auth-box auth-form"><b>Start fresh (for real use)</b><p className="muted sm">No customers or transactions. Starts with the refill, machine and battery list, which you can edit. Add opening balances for customers, suppliers, cash and bank.</p>
-      <Field label="Company name"><Input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Fresh Air Services" /></Field>
+      <Field label="Company name"><Input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Aera Bengaluru" /></Field>
       <Btn v="primary" disabled={!!busy} onClick={() => begin('fresh')}>{busy === 'fresh' ? 'Setting up…' : 'Start fresh'}</Btn></div>
     <div className="auth-box"><b>Load sample data (for training)</b><p className="muted sm">About 25 customers and 3 months of renewals, bills and accounts. Not for real use – the sample numbers mix into the books.</p><Btn disabled={!!busy} onClick={() => begin('sample')}>{busy === 'sample' ? 'Loading…' : 'Load sample data'}</Btn></div>
     <Err e={err} />

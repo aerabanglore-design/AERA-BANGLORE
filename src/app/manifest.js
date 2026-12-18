@@ -1,10 +1,10 @@
-// Web app manifest (served at /manifest.webmanifest): lets Android and iPhone install ScentDesk to the home screen.
+// Web app manifest (served at /manifest.webmanifest): lets Android and iPhone install Aera Bengaluru to the home screen.
 export default function manifest() {
   return {
     id: '/',
-    name: 'ScentDesk',
-    short_name: 'ScentDesk',
-    description: 'Subscription, renewal, billing and accounts for air-freshener service businesses.',
+    name: 'Aera Bengaluru',
+    short_name: 'Aera',
+    description: 'Aera Consumer Products – Bengaluru subscription, renewal, billing and service ERP.',
     start_url: '/dashboard',
     scope: '/',
     display: 'standalone',

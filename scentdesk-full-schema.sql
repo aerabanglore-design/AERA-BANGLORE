@@ -1,4 +1,4 @@
--- ScentDesk – full database setup (Supabase / Postgres)
+-- Aera Bengaluru (Aera Consumer Products) – full database setup (Supabase / Postgres)
 -- Run top to bottom in the Supabase SQL editor on a NEW project.
 -- Same as migrations/*.sql in order, plus the first-admin setup code at the end.
 

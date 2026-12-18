@@ -1,7 +1,7 @@
 'use client';
 import React, { useState, useMemo } from 'react';
 import qrcode from 'qrcode-generator';
-import { useApp, FormModal, Btn, Badge, Card, Kpi, PageHead, DataTable, Modal, PdfModal, Drawer, Field, Input, Num, DateIn, Select, Textarea, Tabs, Seg, KV, Empty, Money, D, LineChart, BarChart, Donut, HBars, Legend, Icon, Check, Menu, validate , Next } from '@/components/ui/index';
+import { useApp, FormModal, Btn, Badge, Card, Kpi, PageHead, DataTable, Modal, PdfModal, Drawer, Field, Input, Num, DateIn, Select, Textarea, Tabs, Seg, KV, Empty, Money, D, LineChart, BarChart, Donut, HBars, Legend, Icon, BrandMark, Check, Menu, validate , Next } from '@/components/ui/index';
 import { TODAY, inr, inrK, fmtDate, fmtShort, addDays, addMonths, monthKey, monthLabel, monthShort, monthStart, monthEnd, sum, round2, diffDays, uid, groupBy } from '@/lib/domain/util';
 import { find, gstType, custState, STATES, hsnFor, isOverdue, invStatus, invBalance, invPaid, invCredits, planBilling, executeBilling, recordPayment, customerAdvance, customerOutstanding, payUnallocated, audit, notify, queueMessage, FREQ_MONTHS, taxRateOf } from '@/lib/domain/engine';
 import { custName, empName, locName, PAY_METHODS, EXPENSE_CATS, custOpts, empOpts, moneyOpts } from '@/lib/domain/lookups';
@@ -28,7 +28,7 @@ export function InvoiceDoc({ inv }) {
   if (inv.isOpening) return <div className="invdoc"><h3>Opening balance · {c.name}</h3><p>Amount owed before this system started: <b>{inr(inv.total, 2)}</b>. Balance now {inr(Math.max(0, bal), 2)}.</p></div>;
   return <div className="invdoc">
     <div className="inv-top">
-      <div><div className="inv-logo">{co.logo}</div><b>{co.legal}</b><p>{co.address}<br />{co.phone} · {co.email}<br /><b>GSTIN {co.gstin}</b> · State {co.stateCode}-{STATES[co.stateCode] || ''}</p></div>
+      <div>{!co.logo || co.logo === 'AB' || co.logo === 'SD' ? <BrandMark size={40} style={{ marginBottom: 6 }} /> : <div className="inv-logo">{co.logo}</div>}<b>{co.legal}</b><p>{co.address}<br />{co.phone} · {co.email}<br /><b>GSTIN {co.gstin}</b> · State {co.stateCode}-{STATES[co.stateCode] || ''}</p></div>
       <div className="inv-meta"><h2>{inv.state === 'draft' ? 'Draft invoice' : 'Tax invoice'}</h2><KV items={[['Invoice no.', inv.number], ['Date', fmtDate(inv.date)], ['Due date', fmtDate(inv.due)], ['Place of supply', `${st}-${STATES[st] || ''}`], ['Status', <Badge key="k262" s={invStatus(db, inv)} />]]} /></div>
     </div>
     <div className="inv-bill"><div><span className="muted sm">Bill to</span><b>{c.business || c.name}</b><p>{c.address}<br />{c.gstin ? <>GSTIN {c.gstin}</> : 'Unregistered (B2C)'} · State {st}-{STATES[st] || ''}</p></div>

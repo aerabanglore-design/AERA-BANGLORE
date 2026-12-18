@@ -2,9 +2,9 @@
 // "Install app" chip for phones. Android/Chrome: uses the browser's install prompt.
 // iPhone/iPad Safari has no prompt API, so it shows the Share → Add to Home Screen hint instead.
 import { useEffect, useState } from 'react';
-import { Btn } from '@/components/ui';
+import { Btn, BrandMark } from '@/components/ui';
 
-const KEY = 'scentdesk-install-dismissed';
+const KEY = 'aera-install-dismissed';
 
 export function InstallPrompt() {
   const [evt, setEvt] = useState(null); const [ios, setIos] = useState(false);
@@ -21,9 +21,9 @@ export function InstallPrompt() {
   }, []);
   const close = () => { setEvt(null); setIos(false); try { localStorage.setItem(KEY, '1'); } catch { /* ignore */ } };
   if (!evt && !ios) return null;
-  return <div className="install" role="dialog" aria-label="Install ScentDesk">
-    <span className="logo">SD</span>
-    <div><b>Install ScentDesk</b><span>{evt ? 'Open it from your home screen, full screen.' : 'Tap Share, then “Add to Home Screen”.'}</span></div>
+  return <div className="install" role="dialog" aria-label="Install Aera Bengaluru">
+    <BrandMark size={36} />
+    <div><b>Install Aera Bengaluru</b><span>{evt ? 'Open it from your home screen, full screen.' : 'Tap Share, then “Add to Home Screen”.'}</span></div>
     {evt && <Btn v="primary" sm onClick={async () => { evt.prompt(); try { await evt.userChoice; } catch { /* ignore */ } close(); }}>Install</Btn>}
     <Btn v="ghost" sm icon="x" aria-label="Dismiss" onClick={close} />
   </div>;

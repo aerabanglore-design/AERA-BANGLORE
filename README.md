@@ -1,6 +1,6 @@
-# ScentDesk
+# Aera Bengaluru
 
-Subscription, renewal, billing, stock, payroll and accounts for an air‑freshener / fragrance‑diffuser service business (Kerala, INR, GST).
+Subscription, renewal, billing, stock, payroll and accounts for **Aera Consumer Products** (Bengaluru, INR, GST).
 
 Built with **Next.js 16 (App Router)**, **React 19** and **Supabase** (Postgres + Auth). Super Admin only.
 
@@ -68,7 +68,7 @@ src/
       supabase-adapter.js      Supabase storage + auth/admin calls
     supabase/                  Browser, server and proxy clients (@supabase/ssr)
 supabase/
-  migrations/                  Database schema, RLS, triggers (already applied to project "ScentDesk")
+  migrations/                  Database schema, RLS, triggers
   set-setup-code.sql           One-time first-admin code for a new project
 tests/                         Vitest unit tests
 e2e/smoke.cjs                  Playwright smoke test (demo mode)
